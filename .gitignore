@@ -1,0 +1,18 @@
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Local archives and generated replication output
+*.zip
+replicacao/resultados/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.Rhistory
+.RData

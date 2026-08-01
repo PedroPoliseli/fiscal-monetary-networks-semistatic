@@ -1,0 +1,22 @@
+ARTIGO PARA SEMINARIO — MODELO SEMIESTATICO
+
+Arquivo principal do Overleaf: main.tex
+Bibliografia: referencias.bib
+Figuras vetoriais: figuras/
+Pacote de reproducao: replicacao/
+PDF compilado: main.pdf
+
+Para usar no Overleaf, envie main.tex, referencias.bib e a pasta figuras.
+Compile com pdfLaTeX + BibTeX.
+
+O artigo usa a nomenclatura final:
+  DC^U = indice DC nao ajustado pelo fiscal;
+  DC^F = indice DC fiscalmente ajustado, equivalente a hiato zero;
+  pi^C = inflacao ao consumidor consistente com o modelo.
+
+O antigo ADC-SS foi excluido do texto e das figuras finais.
+
+Escopo: resultados preliminares do benchmark semiestatico de impacto. A versao
+nao resolve expectativas racionais nem o estado acumulado dos precos relativos.
+Essa limitacao esta declarada no resumo, na introducao, na calibracao e na secao
+de limitacoes.

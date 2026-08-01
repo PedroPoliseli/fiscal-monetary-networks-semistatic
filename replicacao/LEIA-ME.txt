@@ -1,0 +1,67 @@
+PACOTE DE REPLICACAO — MODELO SEMIESTATICO
+
+1. Conteudo
+
+codigo/01_estimar_modelo.R
+  Resolve o benchmark de impacto com 405 setores, Ramsey e os mandatos
+  monetarios. O arquivo preserva tambem o antigo ADC-SS apenas como regressao
+  historica; ele nao aparece no artigo.
+
+codigo/02_gerar_figuras.R
+  Reconstroi as dez figuras do artigo a partir dos CSVs precomputados.
+
+dados/entrada/rubbo_calibracao_2012.rds
+  Matrizes, shares, rigidezes e objetos de welfare preparados a partir do
+  replication package de Rubbo (Econometrica, 2023).
+
+dados/resultados_precomputados/
+  Curva de capacidade e paineis do benchmark de capacidade 0,01% usados no
+  texto. A inclusao desses arquivos permite reproduzir as figuras rapidamente.
+
+2. Requisitos
+
+R 4.3 ou superior. Para as figuras, apenas a instalacao base de R e necessaria.
+Para reestimar o modelo: Matrix, osqp e ggplot2.
+
+3. Execucao rapida (figuras)
+
+No terminal, a partir desta pasta:
+
+  Rscript run_all.R
+
+As figuras serao gravadas em resultados/figuras.
+
+4. Reestimacao do baseline
+
+PowerShell:
+
+  $env:RUN_FULL_ESTIMATION='1'; Rscript run_all.R
+
+Essa opcao resolve novamente o benchmark de capacidade fiscal igual a 0,01%
+do produto de estado estacionario em valor presente. O tempo de execucao e o
+uso de memoria sao substancialmente maiores que na execucao rapida.
+
+5. Reestimacao da curva de capacidade
+
+Exemplo em PowerShell:
+
+  $env:FISCAL_SWEEP_SHARES='0,0.0001,0.0002,0.0003,0.0004,0.0005,0.0006,0.0007,0.0008'
+  $env:FISCAL_SWEEP_COMPACT='1'
+  $env:FISCAL_RESULT_NAME='curva_capacidade_reproduzida'
+  Rscript codigo/01_estimar_modelo.R
+
+6. Convencoes de nomes
+
+Nos dados historicos:
+  "DC estrito"    = pi^{DC,U}, indice DC nao ajustado pelo fiscal;
+  "ADC-Natural"   = pi^{DC,F}, indice DC ajustado pelo fiscal, equivalente a
+                    impor hiato do produto igual a zero;
+  "CPI estrito"   = pi^C, inflacao ao consumidor do modelo;
+  "ADC-SS antigo" = exercicio descartado, mantido somente para auditoria.
+
+7. Escopo
+
+Este e um benchmark semiestatico: as equacoes de impacto sao aplicadas em cada
+data do choque persistente. Expectativas e o estado acumulado de precos
+relativos estao desligados. Os resultados sao preliminares e nao constituem a
+solucao do Stackelberg dinamico completo.

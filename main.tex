@@ -1,0 +1,403 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,threeparttable,array}
+\usepackage{graphicx,float,subcaption}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\geometry{margin=2.5cm}
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\graphicspath{{figuras/}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\bpi}{\bm\pi}
+\newcommand{\bx}{\bm x}
+\newcommand{\ba}{\bm a}
+\newcommand{\blambda}{\bm\lambda}
+
+\title{Política Fiscal Setorial e Mandatos Monetários em Redes de Produção\\
+\large Evidência preliminar de um modelo novo-keynesiano semiestático}
+\author{Versão para apresentação em seminário}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este artigo estuda como a disponibilidade de subsídios setoriais modifica o mandato de inflação mais eficiente para a política monetária em uma economia novo-keynesiana com rede de insumo-produto. O fiscal é líder de Stackelberg: escolhe subsídios não negativos por setor e data, sujeito a uma capacidade agregada em valor presente, antecipando a resposta de um banco central comprometido com um target estrito. Com capacidade fiscal nula, o índice de coincidência divina não ajustado e o índice ajustado pelo fiscal coincidem, reproduzindo a recomendação de \citet{rubbo2023}: estabilizar o hiato do produto é muito superior a estabilizar a inflação ao consumidor. Quando a capacidade fiscal aumenta, entretanto, impor hiato zero restringe o conjunto de combinações entre hiato e inflação setorial que o fiscal consegue implementar. No benchmark calibrado para 405 setores dos Estados Unidos, o planejador aceita um hiato pequeno para reduzir fortemente as perdas intrassetoriais e entre setores; o índice não ajustado pelo fiscal passa então a dominar o índice que impõe hiato zero. Os resultados são obtidos em uma versão semiestática de impacto, com choque de produtividade persistente no setor de petróleo. Eles constituem evidência numérica preliminar e não uma caracterização do equilíbrio dinâmico completo.
+
+\noindent\textbf{Palavras-chave:} redes de produção; política monetária; subsídio setorial; coincidência divina; Stackelberg.\\
+\textbf{JEL:} E31, E52, E62, L16.
+\end{abstract}
+
+\section{Introdução}
+
+Em um modelo novo-keynesiano de um setor, a estabilização da inflação pode eliminar simultaneamente a dispersão de preços e o hiato do produto sob hipóteses usuais. Uma rede de produção heterogênea rompe essa coincidência divina: setores diferem em rigidez nominal, posição na rede e exposição a choques, de modo que uma única taxa de juros não consegue estabilizar todas as inflações setoriais e a alocação real ao mesmo tempo. \citet{rubbo2023} mostra que um índice de inflação com pesos adequados pode, ainda assim, fechar o hiato agregado e produzir welfare próximo ao do planejador.
+
+Este artigo pergunta se a mesma recomendação permanece válida quando existe uma política fiscal setorial ativa. O ponto central é que um subsídio setorial não é apenas uma fonte de financiamento ou demanda agregada: ele entra no custo marginal do setor subsidiado e se propaga a seus clientes pela rede. A política fiscal passa a ter vantagem comparativa sobre as dimensões composicional e setorial da inflação, enquanto a política monetária continua sendo o instrumento agregado.
+
+Modelamos um jogo com fiscal líder e banco central seguidor. O fiscal escolhe o setor, a intensidade e a data de cada subsídio, sujeito apenas a não negatividade, a um limite por instrumento próximo ao subsídio integral e a uma capacidade total em valor presente. O financiamento ocorre com imposto lump-sum contemporâneo. O banco central recebe um mandato estrito: zerar a inflação ao consumidor, um índice de coincidência divina não ajustado pela política fiscal, ou um índice fiscalmente ajustado que equivale a zerar o hiato do produto.
+
+O principal resultado preliminar é uma reversão de ranking. Sem fiscal, os dois índices de coincidência divina coincidem e ficam próximos do Ramsey, enquanto a inflação ao consumidor apresenta perda muito maior. Com capacidade fiscal positiva e suficientemente ampla, o índice fiscalmente ajustado torna-se inferior. A restrição de hiato zero elimina uma margem que o fiscal usaria para trocar uma pequena perda agregada por grandes reduções nas dispersões \emph{within} e \emph{across}. O índice não ajustado permanece relacionado ao hiato, mas não muda mecanicamente com o plano de subsídios; por isso, preserva mais graus de liberdade para o líder fiscal.
+
+A contribuição nesta versão é propositalmente limitada. O artigo organiza o mecanismo, apresenta o problema quadrático e documenta os resultados do benchmark semiestático. Não derivamos aqui um teorema global sobre toda capacidade fiscal nem resolvemos expectativas racionais e o estado acumulado dos preços relativos. Essas extensões são discutidas na Seção~\ref{sec:limites}.
+
+\section{Ambiente econômico}
+
+\subsection{Famílias e demanda final}
+
+A família representativa escolhe consumo, trabalho e ativos nominais para maximizar
+\begin{equation}
+ \sum_{t=0}^{T}\rho^t\left[
+ \frac{C_t^{1-\gamma}}{1-\gamma}
+ -\chi_L\frac{L_t^{1+\varphi}}{1+\varphi}
+ \right],
+ \label{eq:utility}
+\end{equation}
+em que $\rho\in(0,1)$ é o fator de desconto, $\gamma$ é a curvatura da utilidade do consumo e $\varphi$ é a inversa da elasticidade de Frisch. O parâmetro $\chi_L$ permite normalizar o trabalho no estado estacionário sem transformar uma normalização de unidades em restrição econômica.
+
+O imposto que financia os subsídios é lump-sum. Assim, ele aparece na restrição orçamentária, mas não cria diretamente um wedge marginal sobre consumo ou trabalho. Essa escolha isola a pergunta deste artigo---como os instrumentos fiscal e monetário se combinam---da pergunta distinta sobre o custo ótimo de arrecadação.
+
+O consumo final é um agregado homotético de bens setoriais. Denote por $\bm\beta$ o vetor de participações de despesa final, com $\bm\beta'\bm 1=1$. A inflação ao consumidor consistente com o modelo é
+\begin{equation}
+ \pi_t^C=\bm\beta'\bpi_t,
+ \label{eq:cpi}
+\end{equation}
+onde $\bpi_t=(\pi_{1t},\ldots,\pi_{Nt})'$ contém as inflações setoriais.
+
+\subsection{Produção em rede}
+
+Cada setor $i$ combina trabalho e insumos intermediários. Uma representação CES é
+\begin{align}
+Y_{it}=A_{it}\Bigg[
+ \alpha_i^{1/\sigma_i}L_{it}^{(\sigma_i-1)/\sigma_i}
+ +\sum_{j=1}^{N}\omega_{ij}^{1/\sigma_i}
+ X_{ij,t}^{(\sigma_i-1)/\sigma_i}
+\Bigg]^{\sigma_i/(\sigma_i-1)},
+\label{eq:ces}
+\end{align}
+com $\alpha_i+\sum_j\omega_{ij}=1$. A matriz $\Omega=[\omega_{ij}]$ descreve as relações fornecedor--cliente. Os pesos de Domar satisfazem
+\begin{equation}
+ \blambda'=\bm\beta'(I-\Omega)^{-1}.
+ \label{eq:domar}
+\end{equation}
+A inversa de Leontief acumula os efeitos diretos e indiretos de um choque: um setor pequeno na demanda final pode ser importante se fornecer insumos a muitas cadeias.
+
+O trabalho é móvel entre setores. A heterogeneidade relevante vem da tecnologia, das conexões produtivas e da rigidez de preços, não de mercados de trabalho isolados.
+
+\subsection{Preços rígidos e Phillips setoriais}
+
+No setor $i$, firmas monopolisticamente competitivas reajustam preços à Calvo. Seja $\theta_i$ a probabilidade de não reajuste e $\Delta$ a matriz diagonal que reúne as inclinações setoriais da Phillips. A log-linearização das condições ótimas e do bloco de custos da rede produz, no benchmark de impacto,
+\begin{equation}
+ \bpi_t
+ =B(\gamma+\varphi)\wt y_t
+ -\Gamma_g\bx_t
+ +\Gamma_a\ba_t.
+ \label{eq:pc-reduced}
+\end{equation}
+Aqui, $\wt y_t=y_t-y_t^n(\ba_t)$ é o hiato em relação ao produto natural condicionado ao mesmo choque; $\bx_t$ é o vetor de instrumentos fiscais nos setores privados; $B$, $\Gamma_g$ e $\Gamma_a$ são funções de $\Omega$, $\Delta$, $\bm\alpha$, $\bm\beta$ e $\blambda$. Em particular, definindo
+\begin{align}
+S&=I-\Delta\Omega-\Delta\bm\alpha\bm\beta', &
+M&=S^{-1},\\
+\Gamma&=M\Delta, & B&=\Gamma\bm\alpha,\\
+\Gamma_a&=B\blambda'-\Gamma,
+\end{align}
+obtém-se a implementação matricial usada nos exercícios. A Eq.~\eqref{eq:pc-reduced} torna transparente o canal fiscal: um subsídio reduz o custo marginal privado e desloca a inflação de vários setores por meio de $\Gamma_g$.
+
+\subsection{Choque de produtividade upstream}
+
+O petróleo não recebe tecnologia especial. Ele é apenas um exemplo economicamente reconhecível de setor upstream. Aplicamos
+\begin{equation}
+ a_{o,t}=\varepsilon_o\rho_a^t,
+ \qquad \varepsilon_o=-10,quad \rho_a=0{,}8,
+ \label{eq:shock}
+\end{equation}
+ao setor NAICS 211000 (\emph{Oil and gas extraction}). As variáveis linearizadas são expressas em pontos percentuais, logo $\varepsilon_o=-10$ representa queda de produtividade de 10\%. O produto natural varia com o choque em toda data:
+\begin{equation}
+ y_t^n=\blambda'\ba_t.
+ \label{eq:natural}
+\end{equation}
+Medir o hiato contra o produto de estado estacionário, em vez de \eqref{eq:natural}, confundiria queda eficiente da capacidade produtiva com insuficiência de demanda.
+
+\section{Welfare e os três componentes da perda}
+
+A aproximação quadrática da perda social usada no benchmark é
+\begin{equation}
+ \mathcal L_t^S=\frac12\left[
+ (\gamma+\varphi)\wt y_t^2
+\bpi_t'L^{within}\bpi_t
+\bpi_t'L^{across}\bpi_t
+\right].
+\label{eq:welfare}
+\end{equation}
+Na implementação, $L^{within}=\Xi_1$ e $L^{across}=\Xi_2$ são os objetos calibrados pela decomposição de \citet{rubbo2023}; $\Xi=\Xi_1+\Xi_2$.
+
+O primeiro termo mede a distância agregada entre produto observado e natural. O segundo mede dispersão de preços entre firmas de um mesmo setor: quando somente parte das firmas reajusta, preços relativos intrassetoriais distorcem a alocação de produção. O terceiro mede distorções de preços relativos entre setores. A matriz $L^{across}$ é semidefinida positiva e possui um núcleo nominal: uma variação comum de todos os preços não altera preços relativos.
+
+Os três termos têm pesos econômicos derivados da aproximação de welfare; não escolhemos peso unitário arbitrário entre eles. Já o mandato institucional alternativo do fiscal é uma escolha do exercício. Nos regimes de target estrito, adotamos pesos políticos iguais entre os componentes diretamente ligados à composição setorial:
+\begin{equation}
+ J_F^{WA}=\frac12\sum_{t=0}^{T}\rho^t
+ \left(\mathcal L_t^{within}+\mathcal L_t^{across}\right).
+\label{eq:fiscal-wa}
+\end{equation}
+O welfare social completo \eqref{eq:welfare} continua sendo calculado ex post para comparar regimes. O Ramsey, por sua vez, minimiza diretamente a soma descontada da perda social completa.
+
+\section{Política fiscal e capacidade}
+
+O instrumento fiscal é um subsídio à produção. Partindo do subsídio de estado estacionário $\bar\tau_g$, parametrizamos o componente discricionário por
+\begin{equation}
+ \tau_{g,t}^{tot}=\bar\tau_g+(1-\bar\tau_g)(1-e^{-x_{g,t}}),
+ \qquad 0\le x_{g,t}\le x_g^{max}.
+\label{eq:subsidy}
+\end{equation}
+Escolhemos $x_g^{max}$ de modo que $\tau_{g,t}^{tot}\le0{,}99$. O limite impede subsídio integral e garante compacidade, mas é economicamente distante das soluções relevantes.
+
+Na aproximação local e nas unidades do código, o gasto no setor $g$ e data $t$ é
+\begin{equation}
+ G_{g,t}\simeq \kappa_g\frac{x_{g,t}}{100},
+ \qquad \kappa_g=(1-\bar\tau_g)\lambda_g.
+\label{eq:cost}
+\end{equation}
+A capacidade fiscal é única para todo o horizonte:
+\begin{equation}
+ \sum_{t=0}^{T}\rho^t\sum_{g=1}^{G}\kappa_g\frac{x_{g,t}}{100}
+ \le \bar G,
+\label{eq:capacity}
+\end{equation}
+sem teto adicional por período. Portanto, o fiscal pode concentrar a capacidade na data em que o retorno marginal é maior. $\bar G$ é uma restrição institucional sobre o programa, medida como fração do produto de estado estacionário em valor presente; não é uma condição de solvência do governo.
+
+\section{Jogo de Stackelberg e mandatos monetários}
+
+O timing é: (i) a natureza revela a trajetória do MIT shock; (ii) o fiscal escolhe $\{\bx_t\}_{t=0}^T$ antecipando a resposta monetária; (iii) o banco central escolhe a taxa de juros necessária para satisfazer seu target; e (iv) o equilíbrio privado determina produto e inflações setoriais. No benchmark semiestático, o passo (iii) é representado diretamente pela restrição do target sobre \eqref{eq:pc-reduced}.
+
+Com $\delta_i$ denotando o elemento diagonal de $\Delta$, construa pesos brutos
+\begin{equation}
+ \phi_i^{raw}=\lambda_i\frac{1-\delta_i}{\delta_i},
+ \qquad \bm\phi=\frac{\bm\phi^{raw}}{\bm 1'\bm\phi^{raw}}.
+\label{eq:dcweights}
+\end{equation}
+Consideramos três seguidores:
+
+\paragraph{DC não ajustado pelo fiscal ($DC^U$).}
+\begin{equation}
+ \pi_t^{DC,U}=\bm\phi'\bpi_t=0.
+ \label{eq:dcu}
+\end{equation}
+É o índice construído sem incorporar o plano contemporâneo de subsídios ao target. Quando $\bx_t=0$, ele coincide com a condição de fechamento do hiato de \citet{rubbo2023}.
+
+\paragraph{DC ajustado pelo fiscal ($DC^F$).}
+\begin{equation}
+ \pi_t^{DC,F}=\bm\phi'\bpi_t+
+ \frac{\blambda_g'\bx_t}{D_{DC}}=0,
+ \qquad D_{DC}=\sum_i\phi_i^{raw}.
+ \label{eq:dcf}
+\end{equation}
+Pela agregação da Phillips setorial, \eqref{eq:dcf} é equivalente, nesta versão, a impor $\wt y_t=0$. Quando a capacidade é zero, o termo fiscal desaparece e \eqref{eq:dcu}--\eqref{eq:dcf} são a mesma restrição. Para capacidade positiva, $DC^F$ muda com a decisão do líder.
+
+\paragraph{Inflação ao consumidor.}
+\begin{equation}
+ \pi_t^C=\bm\beta'\bpi_t=0.
+ \label{eq:pic}
+\end{equation}
+Chamamos o objeto de inflação ao consumidor do modelo, e não de um CPI empírico reconstruído.
+
+Para um target $m$, a resposta do seguidor é afim no plano fiscal. Substituindo-a em \eqref{eq:fiscal-wa}, o líder resolve um programa quadrático convexo da forma
+\begin{equation}
+ \min_{\bx}\ \frac12\bx'H_m\bx+g_m'\bx+c_m
+ \quad\text{sujeito a}\quad
+ 0\le\bx\le\bx^{max},\quad c_F'\bx\le\bar G.
+\label{eq:qp}
+\end{equation}
+O benchmark Ramsey permite escolher conjuntamente hiato e subsídios e minimiza o welfare social completo sob as mesmas restrições fiscais.
+
+\section{Calibração e desenho numérico}
+
+Usamos a calibração de 2012 de \citet{rubbo2023}, com 405 setores (404 setores privados mais trabalho), matriz de insumo-produto, shares de consumo, pesos de Domar, rigidezes setoriais e matrizes de welfare. Fixamos $\gamma=1$, $\varphi=2$, $\rho=0{,}9975$, elasticidade entre variedades igual a 8 e horizonte de 60 trimestres. Mostramos somente os 20 primeiros nas IRFs.
+
+O fiscal pode atuar em 404 setores em cada data. O programa é resolvido com OSQP, tolerância $10^{-8}$ e regularização quadrática $10^{-10}$ sobre os instrumentos. A curva de capacidade varia de zero a 0,08\% do produto de estado estacionário em valor presente. O limite de 99\% nunca determina os resultados reportados.
+
+\section{Resultados preliminares}
+
+\subsection{Sem capacidade fiscal}
+
+Na fronteira $\bar G=0$, $x=0$ e, por construção, $DC^U=DC^F$. A Figura~\ref{fig:zero} confirma que os dois regimes produzem a mesma alocação e uma perda apenas 6,65\% acima do Ramsey. A estabilização de $\pi^C$, ao contrário, é muito custosa. Esse é o resultado-base de \citet{rubbo2023}: em uma rede heterogênea, inflação ao consumidor não é o índice que fecha o hiato.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.82\textwidth]{01_sem_fiscal_welfare.pdf}
+ \caption{Welfare relativo ao Ramsey sem capacidade fiscal.}
+ \label{fig:zero}
+\end{figure}
+
+\subsection{Capacidade pequena}
+
+Com capacidade de 0,01\%, o ranking qualitativo é preservado. O $DC^U$ fica 5,07\% acima do Ramsey, enquanto $DC^F$ fica 19,93\% acima. A inflação ao consumidor ainda é extremamente inferior. O ganho fiscal aparece sobretudo na redução do componente within.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.82\textwidth]{02_capacidade_001_welfare.pdf}
+ \caption{Welfare relativo ao Ramsey com capacidade fiscal de 0,01\%.}
+ \label{fig:small}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Decomposição do welfare em capacidades selecionadas}
+\label{tab:results}
+\small
+\begin{threeparttable}
+\begin{tabular}{llrrrr}
+\toprule
+Capacidade & Regime & Total & Hiato & Within & Across\\
+\midrule
+0       & Ramsey  & 376,782 & 4,222 & 343,626 & 28,935\\
+0       & $DC^U$  & 401,836 & 0,000 & 375,103 & 26,733\\
+0       & $DC^F$  & 401,836 & 0,000 & 375,103 & 26,733\\
+0       & $\pi^C$ & 18118,040 & 2768,939 & 15256,399 & 92,702\\
+\addlinespace
+0,01\% & Ramsey  & 191,608 & 6,497 & 172,351 & 12,760\\
+0,01\% & $DC^U$  & 201,317 & 2,479 & 187,106 & 11,733\\
+0,01\% & $DC^F$  & 229,789 & 0,000 & 219,005 & 10,784\\
+0,01\% & $\pi^C$ & 2466,772 & 264,876 & 2176,572 & 25,323\\
+\addlinespace
+0,05\% & Ramsey  & 17,777 & 14,457 & 3,299 & 0,020\\
+0,05\% & $DC^U$  & 21,199 & 20,952 & 0,233 & 0,014\\
+0,05\% & $DC^F$  & 98,543 & 0,000 & 98,007 & 0,536\\
+0,05\% & $\pi^C$ & 21,939 & 21,220 & 0,673 & 0,046\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notas: perdas descontadas; menor é melhor. Capacidade em porcentagem do produto de estado estacionário em valor presente. $DC^F$ é o target que impõe hiato zero.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{A reversão com capacidade maior}
+
+Com capacidade de 0,05\%, o resultado muda. O Ramsey escolhe perda de hiato igual a 14,46 para reduzir within a 3,30 e across a 0,02. O $DC^U$ reproduz a direção do trade-off: aceita perda de hiato de 20,95 e quase elimina os componentes setoriais. O $DC^F$, por impor hiato exatamente zero, permanece com perda within de 98,01. A inflação ao consumidor também se aproxima do Ramsey, mas fica ligeiramente abaixo de $DC^U$ no ranking.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.82\textwidth]{03_capacidade_005_welfare.pdf}
+ \caption{Welfare relativo ao Ramsey com capacidade fiscal de 0,05\%.}
+ \label{fig:large}
+\end{figure}
+
+A curva completa da Figura~\ref{fig:curve} mostra que não há um cruzamento tradicional entre $DC^U$ e $DC^F$: há empate na fronteira de capacidade zero e separação em favor de $DC^U$ para capacidades positivas na grade examinada. O exercício não prova que essa desigualdade vale para toda capacidade admissível. Ele documenta o resultado no benchmark e identifica o mecanismo que uma derivação futura deverá formalizar.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.9\textwidth]{04_curva_capacidade_fiscal.pdf}
+ \caption{Perda social e capacidade fiscal.}
+ \label{fig:curve}
+\end{figure}
+
+\subsection{De onde vem o ganho}
+
+A Figura~\ref{fig:decomp} mostra que o componente within domina a perda em capacidades pequenas. À medida que o fiscal recebe liberdade, Ramsey, $DC^U$ e $\pi^C$ trocam algum hiato por forte redução da dispersão setorial. O across é quantitativamente pequeno no benchmark, embora seja conceitualmente importante para ordenar a direção dos subsídios na rede. O $DC^F$ não consegue realizar a mesma troca porque sua própria definição exige hiato zero após qualquer alteração do plano fiscal.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{05_decomposicao_welfare.pdf}
+ \caption{Decomposição da perda ao longo da capacidade fiscal.}
+ \label{fig:decomp}
+\end{figure}
+
+\subsection{Respostas e composição setorial}
+
+As respostas agregadas da Figura~\ref{fig:irf} reforçam a interpretação. Produto natural cai com a produtividade do petróleo em cada período; o produto observado e o hiato dependem do target. O $DC^F$ fixa o hiato em zero. Ramsey e $DC^U$ permitem desvio temporário, que funciona como margem de ajuste para a composição dos preços.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{06_irf_agregada.pdf}
+ \caption{Respostas agregadas no benchmark de capacidade 0,01\%.}
+ \label{fig:irf}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{07_irf_inflacoes.pdf}
+ \caption{Inflações agregadas e setorial no benchmark de capacidade 0,01\%.}
+ \label{fig:infl}
+\end{figure}
+
+O fiscal não subsidia apenas o setor atingido. A matriz $\Gamma_g$ transforma o retorno de cada instrumento em uma combinação de posição na rede, peso de Domar e rigidez. As Figuras~\ref{fig:heat}--\ref{fig:wedge} mostram que o gasto se concentra em poucos setores e que sua composição varia com o mandato do seguidor. Esse é precisamente o canal que desapareceria em um modelo de um setor.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{08_heatmap_gasto_setorial.pdf}
+ \caption{Distribuição setorial e temporal do gasto fiscal.}
+ \label{fig:heat}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{09_gasto_setorial_pv.pdf}
+ \caption{Composição setorial do gasto em valor presente.}
+ \label{fig:spend}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=.95\textwidth]{10_wedges_setoriais.pdf}
+ \caption{Wedges discricionários no impacto.}
+ \label{fig:wedge}
+\end{figure}
+
+\section{Interpretação do mecanismo}
+
+Para cada mandato $m$, escreva a alocação de equilíbrio como
+\begin{equation}
+ q_m(\bx)=q_m(0)+R_m\bx.
+\end{equation}
+O fiscal escolhe uma direção em $\mathop{col}(R_m)$, limitada por não negatividade e capacidade. Em $DC^F$, a condição $\wt y=0$ remove todas as direções que exigem alteração do hiato. Em $DC^U$, o target ainda disciplina uma combinação de inflações, porém não incorpora diretamente $\bx$; o líder conserva direções que deslocam conjuntamente hiato e preços setoriais. Se a derivada da redução de within e across ao longo de uma dessas direções excede o custo marginal do hiato, o ótimo social não pertence à variedade $\wt y=0$.
+
+Essa interpretação também esclarece por que dizer apenas que ``o fiscal melhora welfare'' é insuficiente. A capacidade fiscal muda o conjunto implementável sob cada regra monetária. Portanto, o mandato que era quase ótimo quando a taxa de juros era o único instrumento pode deixar de sê-lo quando uma autoridade setorial escolhe primeiro.
+
+\section{Limitações e agenda de pesquisa}
+\label{sec:limites}
+
+Esta versão é adequada para apresentar o mecanismo, mas possui cinco limitações importantes.
+
+Primeiro, ela é semiestática. O choque possui trajetória persistente, porém cada data é resolvida com a Phillips de impacto \eqref{eq:pc-reduced}; expectativas $E_t\bpi_{t+1}$ e o estado acumulado de preços relativos não alteram períodos anteriores. Segundo, a medida de welfare é aplicada ao benchmark reduzido. A extensão dinâmica precisa carregar explicitamente a evolução da dispersão e dos markups relativos, além de uma cauda terminal consistente. Terceiro, os rankings são numéricos: ainda não há prova de $V_{DC^F}(\bar G)>V_{DC^U}(\bar G)$ para toda $\bar G>0$. Quarto, o custo fiscal é local e financiado por impostos lump-sum; dívida, impostos distorcivos e custo marginal dos fundos públicos estão fora do modelo. Quinto, o choque de 10\% é grande para uma aproximação linear e deve ser acompanhado por robustez a choques menores.
+
+Os exercícios prioritários antes de uma submissão completa são: (i) reproduzir os rankings com choques de 1\%, 5\% e 10\%; (ii) variar persistência, elasticidades CES e rigidez do setor atingido; (iii) reportar gradientes e condições KKT para identificar as direções fiscais responsáveis pela separação entre $DC^U$ e $DC^F$; (iv) construir intervalos de sensibilidade para a matriz de insumo-produto; e (v) resolver o Stackelberg dinâmico sob perfect foresight.
+
+\section{Conclusão}
+
+O benchmark sugere uma qualificação relevante à recomendação de estabilizar o índice de coincidência divina em economias com redes. Quando não existe instrumento fiscal setorial, zerar o hiato é uma excelente aproximação ao Ramsey. Quando o fiscal consegue alterar custos marginais por setor, contudo, hiato zero pode ser uma restrição excessiva. O planejador prefere aceitar pequena perda agregada para reduzir dispersão intrassetorial e distorções entre setores. No exercício calibrado, um índice DC não ajustado pelo fiscal preserva essa margem e domina o índice fiscalmente ajustado.
+
+O resultado deve ser lido como mecanismo e evidência preliminar. Sua importância é mostrar que o desenho do mandato monetário depende do conjunto de instrumentos das demais autoridades. Uma recomendação ótima em uma economia sem política fiscal setorial não é, em geral, institucionalmente invariável à introdução dessa política.
+
+\bibliographystyle{apalike}
+\bibliography{referencias}
+
+\appendix
+\section{Problema computacional}
+
+Empilhando $u_t=(\wt y_t,\bx_t')'$ e escrevendo $\bpi_t=Ku_t+e_t$, com $K=[B(\gamma+\varphi),-\Gamma_g]$ e $e_t=\Gamma_a\ba_t$, a perda social por período é quadrática:
+\begin{equation}
+ \mathcal L_t^S=\frac12u_t'Q^Su_t+(q_t^S)'u_t+c_t^S,
+\end{equation}
+onde
+\begin{equation}
+ Q^S=K'\Xi K+(\gamma+\varphi)e_1e_1'.
+\end{equation}
+Para o mandato fiscal within--across, substitui-se $\Xi$ por $(\Xi_1+\Xi_2)/2$ e remove-se a penalidade direta do hiato. Cada target monetário adiciona uma igualdade linear em $u_t$. A inflação ao consumidor pode ser eliminada analiticamente; os demais targets são impostos como restrições no QP. O orçamento forma uma única linha de desigualdade no vetor empilhado.
+
+\section{Arquivos de replicação}
+
+O pacote anexo contém o RDS de calibração, o código principal, os CSVs precomputados, um gerador independente de figuras e instruções. A execução rápida exige apenas R base. A reestimação requer os pacotes \texttt{Matrix}, \texttt{osqp} e \texttt{ggplot2}. O arquivo \texttt{LEIA-ME.txt} documenta as convenções de nomenclatura entre os resultados históricos e o artigo.
+
+\end{document}
